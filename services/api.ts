@@ -401,6 +401,21 @@ export const updateNews = async (payload: any) => {
   return handleSimpleResponse(response, 'Gagal mengupdate berita');
 };
 
+export const updateNewsPublishTime = async (id: string | number, publishTime: string) => {
+  const formData = new FormData();
+  formData.append('publish_time', publishTime);
+  formData.append('created_at', publishTime);
+  formData.append('_method', 'PUT');
+
+  const response = await fetch(`${API_BASE_URL}/api/news/${id}/publish-time`, {
+    method: 'POST',
+    body: formData,
+    headers: { 'Accept': 'application/json' }
+  });
+
+  return handleSimpleResponse(response, 'Gagal memperbarui waktu publish berita');
+};
+
 export const deleteNews = async (id: string | number) => {
   const response = await fetch(`${API_BASE_URL}/api/news/${id}`, {
     method: 'DELETE',
